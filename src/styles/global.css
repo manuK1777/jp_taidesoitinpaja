@@ -173,21 +173,20 @@ button:hover, .btn:hover {
   border-color: var(--color-cream);
 }
 
-/* Gentle scroll-reveal, respects reduced-motion via the block above */
+/* Gentle scroll-reveal. Sections are visible by default; the script marks
+   only those below the fold as pending, so nothing in view is ever hidden. */
 .reveal {
-  opacity: 0;
-  transform: translateY(16px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.reveal.reveal--pending {
+  opacity: 0;
+  transform: translateY(16px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
-  .reveal.is-visible {
+  .reveal.reveal--pending {
     opacity: 1;
     transform: none;
     transition: none;

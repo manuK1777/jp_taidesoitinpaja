@@ -43,15 +43,6 @@ const ogImage = image ?? new URL('/images/og-default.jpg', Astro.url.origin).hre
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
-    <noscript>
-      <style>
-        .reveal {
-          opacity: 1 !important;
-          transform: none !important;
-          transition: none !important;
-        }
-      </style>
-    </noscript>
   </head>
   <body>
     <SiteHeader />
@@ -60,23 +51,25 @@ const ogImage = image ?? new URL('/images/og-default.jpg', Astro.url.origin).hre
     <script>
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const reveals = document.querySelectorAll('.reveal');
-      if (prefersReducedMotion) {
-        reveals.forEach((el) => el.classList.add('is-visible'));
-      } else if ('IntersectionObserver' in window) {
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
+                entry.target.classList.remove('reveal--pending');
                 observer.unobserve(entry.target);
               }
             });
           },
           { threshold: 0.1, rootMargin: '0px 0px -10% 0px' }
         );
-        reveals.forEach((el) => observer.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('is-visible'));
+        const fold = window.innerHeight * 0.9;
+        reveals.forEach((el) => {
+          if (el.getBoundingClientRect().top > fold) {
+            el.classList.add('reveal--pending');
+            observer.observe(el);
+          }
+        });
       }
     </script>
   </body>
