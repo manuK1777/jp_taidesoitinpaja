@@ -108,6 +108,10 @@ const homePage = await sanityClient.fetch(`
           preload="none"
           aria-label="Inside J-P Lilja's luthier workshop"
         ></video>
+        <button type="button" class="services__video-toggle" data-video-toggle hidden aria-label="Pause video">
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+        </button>
       </div>
       <ul class="services__list" role="list">
         {services.map((service) => (
@@ -163,19 +167,35 @@ const homePage = await sanityClient.fetch(`
 
 <script>
   const video = document.querySelector<HTMLVideoElement>('video[data-src]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (video && !reduceMotion && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          video.src = video.dataset.src ?? '';
-          video.play().catch(() => {});
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '300px' }
-    );
-    observer.observe(video);
+  const toggle = document.querySelector<HTMLButtonElement>('[data-video-toggle]');
+  if (video && toggle) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sync = () => {
+      toggle.dataset.state = video.paused ? 'paused' : 'playing';
+      toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    };
+    const start = () => {
+      if (!video.src) video.src = video.dataset.src ?? '';
+      video.play().catch(() => {});
+    };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    toggle.addEventListener('click', () => (video.paused ? start() : video.pause()));
+    toggle.hidden = false;
+    sync();
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            start();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '300px' }
+      );
+      observer.observe(video);
+    }
   }
 </script>
 
@@ -284,6 +304,7 @@ const homePage = await sanityClient.fetch(`
     gap: var(--space-4);
   }
   .services__image-wrap {
+    position: relative;
     width: min(100%, 52rem);
     margin-inline: auto;
     border-radius: var(--radius);
@@ -299,6 +320,46 @@ const homePage = await sanityClient.fetch(`
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+  /* Bare icon: no visible circle, but a full 44px tap target */
+  .services__video-toggle {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    /* soft dark glow, no visible edge: keeps the icon readable on bright frames */
+    background: radial-gradient(closest-side, rgb(0 0 0 / 38%) 0%, rgb(0 0 0 / 22%) 55%, transparent 100%);
+    color: var(--color-bg);
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+  }
+  .services__video-toggle[hidden] {
+    display: none;
+  }
+  .services__video-toggle:hover,
+  .services__video-toggle:focus-visible {
+    color: var(--color-bg);
+    opacity: 1;
+  }
+  .services__video-toggle:focus-visible {
+    outline: 2px solid var(--color-bg);
+    outline-offset: -3px;
+  }
+  .services__video-toggle svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 90%)) drop-shadow(0 0 3px rgb(0 0 0 / 70%)) drop-shadow(0 1px 6px rgb(0 0 0 / 55%));
+  }
+  .services__video-toggle[data-state='paused'] .icon-pause,
+  .services__video-toggle:not([data-state='paused']) .icon-play {
+    display: none;
   }
   .services__list {
     display: grid;
