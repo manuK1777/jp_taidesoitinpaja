@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logoMoose from '../assets/logo-icon-moose.webp';
+import logoIcon from '../assets/logo-icon.webp';
 import SocialLinks from './SocialLinks.astro';
 
 const navItems = [
@@ -21,7 +21,7 @@ const isCurrent = (href: string) =>
   <div class="container site-footer__inner">
     <div>
       <div class="site-footer__brand">
-        <Image src={logoMoose} alt="Taidesoitinpaja" width={200} class="site-footer__logo" />
+        <Image src={logoIcon} alt="Taidesoitinpaja" width={180} class="site-footer__logo" />
       </div>
       <p class="site-brand__text">Handcrafted folk instruments from Finland</p>
       <SocialLinks size={40} class="site-footer__social" />
