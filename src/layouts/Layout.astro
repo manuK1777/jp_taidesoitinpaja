@@ -43,6 +43,7 @@ const ogImage = image ?? new URL('/images/og-default.jpg', Astro.url.origin).hre
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <link rel="preload" as="image" href="/images/paper-noise.webp" type="image/webp" />
   </head>
   <body>
     <SiteHeader />
