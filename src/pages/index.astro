@@ -100,13 +100,12 @@ const homePage = await sanityClient.fetch(`
       <div class="services__image-wrap">
         <video
           class="services__image"
-          src="/video/luthier-workshop-optimized.mp4"
+          data-src="/video/luthier-workshop-optimized.mp4"
           poster={workshopPoster.src}
-          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           aria-label="Inside J-P Lilja's luthier workshop"
         ></video>
       </div>
@@ -161,6 +160,24 @@ const homePage = await sanityClient.fetch(`
 
   <Lightbox />
 </Layout>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('video[data-src]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (video && !reduceMotion && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          video.src = video.dataset.src ?? '';
+          video.play().catch(() => {});
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    observer.observe(video);
+  }
+</script>
 
 <style>
   /* Hero */
