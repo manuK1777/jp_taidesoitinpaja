@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { Image } from 'astro:assets';
+import logoIcon from '../assets/logo-icon.webp';
 
 interface Props {
   title: string;
@@ -9,6 +11,7 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  splash?: boolean;
 }
 
 const {
@@ -17,6 +20,7 @@ const {
   description = 'Handcrafted Nordic and Central Asian folk instruments, made by hand in Karjalohja, Finland.',
   image,
   noindex = false,
+  splash = false,
 } = Astro.props;
 
 const fullTitle = absoluteTitle ?? `${title} · Taidesoitinpaja`;
@@ -44,8 +48,28 @@ const ogImage = image ?? new URL('/images/og-default.jpg', Astro.url.origin).hre
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     <link rel="preload" as="image" href="/images/paper-noise.webp" type="image/webp" />
+    {splash && (
+      <script is:inline>
+        try {
+          if (
+            matchMedia('(max-width: 767px)').matches &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            !sessionStorage.getItem('splash-seen')
+          ) {
+            document.documentElement.classList.add('splash-on');
+            sessionStorage.setItem('splash-seen', '1');
+          }
+        } catch (e) {}
+      </script>
+    )}
   </head>
   <body>
+    {splash && (
+      <div class="splash" aria-hidden="true" data-splash>
+        <div class="splash__bg"></div>
+        <Image src={logoIcon} alt="" width={180} class="splash__logo" />
+      </div>
+    )}
     <SiteHeader />
     <slot />
     <SiteFooter />
@@ -73,5 +97,12 @@ const ogImage = image ?? new URL('/images/og-default.jpg', Astro.url.origin).hre
         });
       }
     </script>
+    {splash && (
+      <script>
+        document
+          .querySelector('[data-splash]')
+          ?.addEventListener('click', (e) => (e.currentTarget as HTMLElement).classList.add('splash--skip'));
+      </script>
+    )}
   </body>
 </html>

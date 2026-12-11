@@ -192,3 +192,64 @@ button:hover, .btn:hover {
     transition: none;
   }
 }
+
+/* Phone-only welcome splash (home, once per session). Timing modelled on the original Wix welcome screen. */
+.splash {
+  display: none;
+}
+html.splash-on .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  animation: splash-end 0.01s linear 5.5s forwards;
+}
+.splash__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    url('/images/paper-noise.webp') 0 0 / 128px 128px,
+    rgb(233 225 207);
+  animation: splash-fade-out 1s ease 4.3s forwards;
+}
+.splash__logo {
+  position: relative;
+  animation:
+    splash-logo-in 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both,
+    splash-fade-out 1s ease-in-out 4.5s forwards;
+}
+html.splash-on .splash.splash--skip {
+  animation: splash-skip 0.25s ease forwards;
+}
+@keyframes splash-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes splash-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes splash-end {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes splash-skip {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.splash-on .splash {
+    display: none;
+  }
+}
