@@ -22,7 +22,7 @@ const { title, items, imgWidth, imgHeight, itemWidth = '260px', muted = false } 
 const galleryId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const galleryItems = items.map((item, index) => ({
   ...item,
-  alt: item.caption || '',
+  alt: item.caption || `${title} – photo ${index + 1}`,
   caption: item.caption || `Image ${index + 1}`,
   src: urlFor(item.image).width(imgWidth).height(imgHeight).fit('crop').auto('format').url(),
   lightboxSrc: urlFor(item.image).width(imgWidth * 3).height(imgHeight * 3).fit('crop').auto('format').url(),
