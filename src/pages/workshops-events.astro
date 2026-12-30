@@ -63,7 +63,14 @@ const sortedEvents = sortEvents<any>(workshopEvents);
       1px  1px 1px oklch(60% 0.03 63 / 0.7);
   }
 
+  /* Let the wood band fill the page when there is little content */
+  :global(main:has(> .workshops-band)) {
+    display: flex;
+    flex-direction: column;
+  }
+
   .workshops-band {
+    flex: 1 0 auto;
     --wood-band-overlay: linear-gradient(oklch(96% .05 85.26 / .55), oklch(90% .04 80 / .35)),
       linear-gradient(#241b140a, #241b142e);
     padding-block: var(--space-4) var(--space-5);

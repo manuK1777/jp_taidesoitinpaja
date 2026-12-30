@@ -71,7 +71,9 @@ const ogImage = image ?? new URL('/images/og-default.jpg', Astro.url.origin).hre
       </div>
     )}
     <SiteHeader />
-    <slot />
+    <main id="main">
+      <slot />
+    </main>
     <SiteFooter />
     <script>
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

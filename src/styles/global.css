@@ -79,6 +79,10 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background:
     url('/images/paper-noise.webp') 0 0 / 128px 128px,
     rgb(233 225 207); /* the tile's average colour: no brightness jump while it loads */
@@ -87,6 +91,10 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 h1, h2, h3, h4 {
