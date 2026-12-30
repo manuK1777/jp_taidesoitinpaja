@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SocialLinks from "../components/SocialLinks.astro";
+import { PortableText } from "astro-portabletext";
 import { sanityClient } from "../lib/sanity";
 import { isPastEvent, sortEvents } from "../lib/workshopEvents";
 
@@ -36,6 +37,11 @@ const allEvents: EventOption[] = await sanityClient.fetch(`
   }
 `);
 const upcomingEvents = sortEvents(allEvents.filter((event) => !isPastEvent(event)));
+
+const orderingInfo: { body?: any[] } | null = await sanityClient.fetch(`
+  *[_type == "orderingInfo"][0] { body }
+`);
+const orderingBody = Array.isArray(orderingInfo?.body) ? orderingInfo.body : [];
 ---
 
 <Layout
@@ -76,6 +82,15 @@ const upcomingEvents = sortEvents(allEvents.filter((event) => !isPastEvent(event
             </p>
             <SocialLinks size={44} class="contact__social" />
           </div>
+
+          {orderingBody.length > 0 && (
+            <div id="payment-shipping" class="contact__block contact__payment">
+              <h2 class="contact__label">Payment &amp; shipping</h2>
+              <div class="contact__payment-text">
+                <PortableText value={orderingBody} />
+              </div>
+            </div>
+          )}
         </div>
 
         <div class="contact-card reveal">
@@ -423,6 +438,24 @@ const upcomingEvents = sortEvents(allEvents.filter((event) => !isPastEvent(event
     margin-top: var(--space-2);
   }
   .contact__email {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Payment & shipping note */
+  .contact__payment {
+    scroll-margin-top: calc(96px + var(--space-3)); /* clear the sticky header */
+  }
+  .contact__payment-text :global(p) {
+    margin: 0 0 var(--space-1);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+  .contact__payment-text :global(a) {
+    color: var(--color-dark-brass);
     text-decoration: underline;
     text-underline-offset: 3px;
   }

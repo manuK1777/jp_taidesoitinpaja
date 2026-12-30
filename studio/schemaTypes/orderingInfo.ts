@@ -5,30 +5,22 @@ export default defineType({
   title: 'Ordering & Payment',
   type: 'document',
   description:
-    'How buyers order and pay. Shown on the Contact page, under the inquiry button on every instrument, and at the top of the Instruments page.',
+    'How buyers pay and how shipping works. Shown on the Contact page and under the inquiry button on every instrument.',
   fields: [
     defineField({
       name: 'shortNote',
       title: 'Line under the inquiry button (Instrument detail page)',
       type: 'string',
       description:
-        'One short sentence under the "Inquire about this instrument" button, e.g. "Pay by PayPal, Wise, MobilePay or bank transfer. Shipping is calculated for your location." A "How ordering works" link is added automatically.',
+        'One short sentence under the "Inquire about this instrument" button, e.g. "Pay by PayPal, Wise, MobilePay or bank transfer. Shipping is calculated for your location." A "Payment & shipping details" link is added automatically.',
       validation: (Rule) => Rule.max(160).warning('Keep it short: about 160 characters or fewer.'),
     }),
     defineField({
-      name: 'listingNote',
-      title: 'Line on the Instruments page',
-      type: 'string',
-      description:
-        'One or two sentences shown above the list of instruments. A "How ordering works" link is added automatically.',
-      validation: (Rule) => Rule.max(240).warning('Keep it short: about 240 characters or fewer.'),
-    }),
-    defineField({
       name: 'body',
-      title: 'How ordering works (Contact page)',
+      title: 'Payment & shipping (Contact page)',
       type: 'array',
       description:
-        'The full explanation shown on the Contact page. Use a numbered list for the steps. Text in [square brackets] is a suggestion: edit it or delete it.',
+        'A short note shown on the Contact page under your address, phone and email. Two or three sentences work best.',
       of: [
         defineArrayMember({
           type: 'block',
