@@ -12,7 +12,7 @@ export default defineType({
       title: 'Line under the inquiry button (Instrument detail page)',
       type: 'string',
       description:
-        'One short sentence under the "Inquire about this instrument" button, e.g. "Pay by PayPal, Wise, MobilePay or bank transfer. Shipping is calculated for your location." A "Payment & shipping details" link is added automatically.',
+        'One short sentence under the "Inquire about this instrument" button, e.g. "Pay by PayPal, Wise, MobilePay or bank transfer." A "Payment & shipping details" link is added automatically.',
       validation: (Rule) => Rule.max(160).warning('Keep it short: about 160 characters or fewer.'),
     }),
     defineField({
