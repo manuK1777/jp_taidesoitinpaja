@@ -455,7 +455,7 @@ const orderingBody = Array.isArray(orderingInfo?.body) ? orderingInfo.body : [];
     color: var(--color-text-muted);
   }
   .contact__payment-text :global(a) {
-    color: var(--color-dark-brass);
+    color: oklch(0.42 0.1 74); /* darker brass: 4.5:1+ contrast for small text */
     text-decoration: underline;
     text-underline-offset: 3px;
   }

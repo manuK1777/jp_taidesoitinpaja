@@ -46,6 +46,11 @@ if (!instrument) {
   return Astro.redirect('/404');
 }
 
+const orderingInfo: { shortNote?: string } | null = await sanityClient.fetch(`
+  *[_type == "orderingInfo"][0] { shortNote }
+`);
+const paymentNote = orderingInfo?.shortNote?.trim();
+
 const {
   name,
   shortDescription,
@@ -262,6 +267,13 @@ const inquiryHref = `/contact?instrument=${encodeURIComponent(slug ?? '')}`;
       <a href={inquiryHref} class="btn btn--solid instrument-detail__cta">
         {ctaLabel}
       </a>
+
+      {paymentNote && availability !== 'sold' && (
+        <p class="instrument-detail__payment-note">
+          {paymentNote}{' '}
+          <a href="/contact#payment-shipping">Payment &amp; shipping details</a>
+        </p>
+      )}
 
       {categoryDescription && (
         <div class="instrument-detail__text">
@@ -823,6 +835,18 @@ const inquiryHref = `/contact?instrument=${encodeURIComponent(slug ?? '')}`;
     display: block;
     width: fit-content;
     margin-top: var(--space-3);
+  }
+
+  .instrument-detail__payment-note {
+    margin: var(--space-2) 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+  .instrument-detail__payment-note a {
+    color: oklch(0.42 0.1 74); /* darker brass: 4.5:1+ contrast for small text */
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .instrument-detail__text {
