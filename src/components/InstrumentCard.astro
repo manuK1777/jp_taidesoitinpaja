@@ -130,8 +130,11 @@ const hoverImageUrl = hoverImage && hoverImage !== primaryImage
   }
 
   @media (max-width: 639px) {
+     .instrument-card__meta {
+      padding-inline: 0.6rem;   /* was 1.25rem */
+    }
     .instrument-card__name {
-      font-size: 1rem;
+      font-size: clamp(0.875rem, 4.4vw, 1rem);   /* was 1rem */
     }
   }
 
