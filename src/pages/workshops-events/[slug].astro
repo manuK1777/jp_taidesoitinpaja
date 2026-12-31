@@ -73,7 +73,7 @@ const ogImage = coverImage
 const typeLabel = eventTypeLabels[type] ?? type;
 const priceLabel = formatEventPrice(price);
 const isPast = isPastEvent(workshopEvent);
-const inquiryHref = `/contact?event=${encodeURIComponent(slug ?? '')}`;
+const inquiryHref = `/contact?event=${encodeURIComponent(slug ?? '')}#send-message`;
 ---
 
 <Layout title={title} description={shortDescription ?? undefined} image={ogImage}>

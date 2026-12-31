@@ -93,7 +93,7 @@ const orderingBody = Array.isArray(orderingInfo?.body) ? orderingInfo.body : [];
           )}
         </div>
 
-        <div class="contact-card reveal">
+        <div id="send-message" class="contact-card reveal">
           <h2 class="contact-card__title">Send a message</h2>
           <form
             id="contactForm"
@@ -443,7 +443,8 @@ const orderingBody = Array.isArray(orderingInfo?.body) ? orderingInfo.body : [];
   }
 
   /* Payment & shipping note */
-  .contact__payment {
+  .contact__payment,
+  .contact-card {
     scroll-margin-top: calc(96px + var(--space-3)); /* clear the sticky header */
   }
   .contact__payment-text :global(p) {

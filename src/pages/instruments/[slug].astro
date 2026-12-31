@@ -106,7 +106,7 @@ const ctaLabels: Record<string, string> = {
   sold: 'Ask about a similar instrument',
 };
 const ctaLabel = ctaLabels[availability] ?? ctaLabels['in-stock'];
-const inquiryHref = `/contact?instrument=${encodeURIComponent(slug ?? '')}`;
+const inquiryHref = `/contact?instrument=${encodeURIComponent(slug ?? '')}#send-message`;
 ---
 
 <Layout
